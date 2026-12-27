@@ -19,7 +19,10 @@ jobs:
           # -Force bypasses the untrusted-gallery prompt; no need to pre-trust the repo.
           Install-Module PSScriptAnalyzer -Scope CurrentUser -Force -SkipPublisherCheck
           Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
-          Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force
+          # Same range as the manifest. Install-Module takes a version range for one module at a time.
+          foreach ($name in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $name -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force
+          }
 
       - name: PSScriptAnalyzer
         shell: pwsh
@@ -56,7 +59,10 @@ jobs:
         run: |
           Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
           Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
-          Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force -AllowClobber
+          # Same range as the manifest. Install-Module takes a version range for one module at a time.
+          foreach ($name in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $name -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force -AllowClobber
+          }
 
       - name: Pester
         shell: powershell

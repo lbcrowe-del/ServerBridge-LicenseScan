@@ -51,7 +51,11 @@ jobs:
 
       - name: Install the Graph modules the manifest requires
         shell: pwsh
-        run: Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force
+        run: |
+          # Same range as the manifest. Install-Module takes a version range for one module at a time.
+          foreach ($name in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $name -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force
+          }
 
       - name: Build module
         shell: pwsh
