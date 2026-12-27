@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Installs Microsoft Graph 2.4.0 or later, but stays on version 2.** Microsoft plans version 3 for
+  PowerShell 7 only, and this module still supports Windows PowerShell 5.1. The minimum went up from
+  2.0.0 because sign-in fails on Graph versions older than 2.4.0.
+
 ## 1.6.1 — 2026-10-23
 
 ### Fixed

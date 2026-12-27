@@ -27,6 +27,13 @@ Describe 'ServerBridge.LicenseScan module' {
         ($names -join ',') | Should -Be 'Microsoft.Graph.Authentication,Microsoft.Graph.Identity.DirectoryManagement,Microsoft.Graph.Users'
     }
 
+    It 'keeps every Graph module on 2.x, from the first version with -NoWelcome' {
+        foreach ($required in $manifest.RequiredModules) {
+            $required.ModuleVersion | Should -Be '2.4.0'
+            $required.MaximumVersion | Should -Be '2.999.999'
+        }
+    }
+
     It 'supports Windows PowerShell 5.1 and PowerShell 7' {
         $manifest.PowerShellVersion | Should -Be '5.1'
         (@($manifest.CompatiblePSEditions) -join ',') | Should -Be 'Desktop,Core'

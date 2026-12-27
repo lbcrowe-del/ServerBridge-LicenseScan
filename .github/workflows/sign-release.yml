@@ -38,7 +38,7 @@ jobs:
     env:
       PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the release tag matches the module version
         if: github.event_name == 'release'
@@ -51,14 +51,14 @@ jobs:
 
       - name: Install the Graph modules the manifest requires
         shell: pwsh
-        run: Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -Scope CurrentUser -Force
+        run: Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force
 
       - name: Build module
         shell: pwsh
         run: ./build/Build-Module.ps1
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 

@@ -11,10 +11,12 @@
     CompatiblePSEditions = @('Desktop', 'Core')
 
     # Installed automatically by Install-Module, so the scan works in one step.
+    # 2.4.0 is the first version with Connect-MgGraph -NoWelcome, which the scan uses. Stay on 2.x:
+    # Microsoft plans v3 for PowerShell 7 only, and this module supports Windows PowerShell 5.1.
     RequiredModules = @(
-        @{ ModuleName = 'Microsoft.Graph.Authentication';               ModuleVersion = '2.0.0' }
-        @{ ModuleName = 'Microsoft.Graph.Users';                        ModuleVersion = '2.0.0' }
-        @{ ModuleName = 'Microsoft.Graph.Identity.DirectoryManagement'; ModuleVersion = '2.0.0' }
+        @{ ModuleName = 'Microsoft.Graph.Authentication';               ModuleVersion = '2.4.0'; MaximumVersion = '2.999.999' }
+        @{ ModuleName = 'Microsoft.Graph.Users';                        ModuleVersion = '2.4.0'; MaximumVersion = '2.999.999' }
+        @{ ModuleName = 'Microsoft.Graph.Identity.DirectoryManagement'; ModuleVersion = '2.4.0'; MaximumVersion = '2.999.999' }
     )
 
     FunctionsToExport = @('Invoke-LicenseScan', 'Invoke-OffboardingCheck')
