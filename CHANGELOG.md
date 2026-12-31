@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 — 2026-12-31
+
+### Changed
+- **Both commands now always end with a next step:** a link to a page on checking the list, removing
+  licenses safely and lowering the seat count. Before this, most runs ended with no link at all. When
+  the paid Auditor wouldn't pay for itself, the scan still says so. The link's `ct=` tag says which
+  command printed it and nothing about your results, and nothing is sent unless you open it.
+
 ## 1.6.1 — 2026-10-23
 
 ### Fixed

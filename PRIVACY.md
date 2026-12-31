@@ -36,6 +36,11 @@ Data flows only between **your machine** and **Microsoft Graph**. The single out
 is the CSV file you choose to write locally (default: your current folder). That file
 stays on your machine; do with it as you wish. Delete it when you're done if you like.
 
+Each run ends by printing a link to a help page on server-bridge.com. The tool never opens it.
+If you do, that is an ordinary website visit, covered by the
+[website's privacy policy](https://server-bridge.com/license-auditor-privacy.html). The link's
+`ct=` tag says which command printed it and nothing about your tenant or results.
+
 ## Verifying this yourself
 
 The tool is a single, open-source PowerShell script (MIT licensed). Read it before
@@ -44,7 +49,7 @@ Official releases are Authenticode-signed by Lee Crowe Software Solutions LLC.
 
 ## The paid product
 
-The paid [ServerBridge License Auditor](https://server-bridge.com/license-auditor.html)
+The paid [ServerBridge License Auditor](https://server-bridge.com/license-auditor.html?ct=la170_readme)
 is a separate product with its own terms and privacy policy; this document covers the
 free community script only.
 

@@ -149,8 +149,8 @@ function Get-OffboardingPaidNote {
     nothing, so the thresholds are testable.
 
     Mirrors Get-PaidToolNote in the license scan, with the Team price as the bar because the
-    offboarding list in the PDF is a Team feature. Same principle: below the price, say so and show
-    no link. This command had NO mention of the paid tool at all before 2026-09-29, which is the
+    offboarding list in the PDF is a Team feature. Same principle: below the price, say so, and
+    offer the next-step page only as free help. This command had NO mention of the paid tool at all before 2026-09-29, which is the
     opposite failure - 43 free installs and 0 paid sales (METRICS 2026-09-29).
     #>
     [CmdletBinding()]
@@ -163,6 +163,7 @@ function Get-OffboardingPaidNote {
     if ($LeaverCount -le 0) {
         return @(
             @{ Text = 'Nothing outstanding, so there is nothing here worth paying for.'; Color = 'DarkGray' }
+            @{ Text = ('How to read a clean result: {0}' -f $script:OffboardingNextStepUrl); Color = 'DarkGray' }
         )
     }
 
@@ -170,6 +171,7 @@ function Get-OffboardingPaidNote {
         return @(
             @{ Text = ("At `${0:N0}/year across {1:N0} account(s), the paid Auditor's offboarding report (Team, `${2:N0}/year) would cost more than it saves." -f $AnnualRecoverable, $LeaverCount, $TeamPrice); Color = 'DarkGray' }
             @{ Text = 'Work from the CSV above instead.'; Color = 'DarkGray' }
+            @{ Text = ('How to clean these up safely (free): {0}' -f $script:OffboardingNextStepUrl); Color = 'Cyan' }
         )
     }
 
@@ -177,7 +179,8 @@ function Get-OffboardingPaidNote {
         @{ Text = ("{0:N0} leaver(s) are still holding `${1:N0}/year between them." -f $LeaverCount, $AnnualRecoverable); Color = 'White' }
         @{ Text = "The paid Auditor's Team plan puts this in the PDF per person, and re-runs it on a"; Color = 'DarkGray' }
         @{ Text = 'schedule so the next round of leavers gets caught without anyone remembering to look.'; Color = 'DarkGray' }
-        @{ Text = '  https://server-bridge.com/license-auditor.html'; Color = 'Cyan' }
+        @{ Text = 'How to clean these up safely, and a sample of the PDF:'; Color = 'White' }
+        @{ Text = ('  {0}' -f $script:OffboardingNextStepUrl); Color = 'Cyan' }
     )
 }
 
