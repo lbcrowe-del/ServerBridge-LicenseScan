@@ -1,6 +1,6 @@
 @{
     RootModule        = 'ServerBridge.LicenseScan.psm1'
-    ModuleVersion     = '1.6.1'
+    ModuleVersion     = '1.7.0'
     GUID              = '24b0a1fa-4b98-4900-99db-b0f3c9f960cf'
     Author            = 'Lee Crowe Software Solutions LLC'
     CompanyName       = 'Lee Crowe Software Solutions LLC'
@@ -32,7 +32,7 @@
                              'Windows', 'Linux', 'MacOS')
             LicenseUri   = 'https://github.com/lbcrowe-del/ServerBridge-LicenseScan/blob/main/LICENSE'
             ProjectUri   = 'https://github.com/lbcrowe-del/ServerBridge-LicenseScan'
-            ReleaseNotes = 'Licences on free trials or on disabled, suspended or expired subscriptions are no longer counted as wasted spend: they cost nothing today, so removing them saves nothing. The scan names the subscriptions it left out. See CHANGELOG.md on GitHub for earlier changes.'
+            ReleaseNotes = 'Both commands now always end with a next step: a link to a page on checking the list, removing licenses safely and lowering the seat count. Nothing is sent unless you open it, and the link says nothing about your results. See CHANGELOG.md on GitHub for earlier changes.'
         }
     }
 }
