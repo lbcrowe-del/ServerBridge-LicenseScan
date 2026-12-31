@@ -1,6 +1,6 @@
 @{
     RootModule        = 'ServerBridge.LicenseScan.psm1'
-    ModuleVersion     = '1.6.1'
+    ModuleVersion     = '1.6.2'
     GUID              = '24b0a1fa-4b98-4900-99db-b0f3c9f960cf'
     Author            = 'Lee Crowe Software Solutions LLC'
     CompanyName       = 'Lee Crowe Software Solutions LLC'
@@ -34,7 +34,7 @@
                              'Windows', 'Linux', 'MacOS')
             LicenseUri   = 'https://github.com/lbcrowe-del/ServerBridge-LicenseScan/blob/main/LICENSE'
             ProjectUri   = 'https://github.com/lbcrowe-del/ServerBridge-LicenseScan'
-            ReleaseNotes = 'Licences on free trials or on disabled, suspended or expired subscriptions are no longer counted as wasted spend: they cost nothing today, so removing them saves nothing. The scan names the subscriptions it left out. See CHANGELOG.md on GitHub for earlier changes.'
+            ReleaseNotes = 'Installs Microsoft Graph 2.4.0 or later but stays on version 2, because Microsoft plans version 3 for PowerShell 7 only and this module still supports Windows PowerShell 5.1. The standalone scripts now give the same version 2 install command. See CHANGELOG.md on GitHub for earlier changes.'
         }
     }
 }

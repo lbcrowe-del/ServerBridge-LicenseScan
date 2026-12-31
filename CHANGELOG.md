@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.6.2 (not released yet)
 
 ### Changed
 - **Installs Microsoft Graph 2.4.0 or later, but stays on version 2.** Microsoft plans version 3 for
   PowerShell 7 only, and this module still supports Windows PowerShell 5.1. The minimum went up from
   2.0.0 because sign-in fails on Graph versions older than 2.4.0.
+- **The standalone scripts give the same version 2 install command.** `Invoke-LicenseScan.ps1` and
+  `Invoke-OffboardingCheck.ps1` used to suggest `Install-Module Microsoft.Graph` with no version
+  limit, which would install version 3 once it ships.
 
 ## 1.6.1 — 2026-10-23
 

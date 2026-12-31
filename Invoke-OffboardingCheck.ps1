@@ -59,8 +59,11 @@
     Invoke-OffboardingCheck -InactiveDays 30 -OutputCsv C:\reports\leavers.csv
 
 .NOTES
-    Requires the Microsoft Graph PowerShell SDK:
-        Install-Module Microsoft.Graph -Scope CurrentUser
+    Requires Microsoft Graph PowerShell 2.4.0 or later, version 2 only (version 3 is planned for
+    PowerShell 7 only). Install the three modules the scan uses with:
+        foreach ($m in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $m -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser
+        }
     Delegated scopes requested (all read-only), the same set the license scan uses:
         User.Read.All, Organization.Read.All, AuditLog.Read.All, Reports.Read.All
 
