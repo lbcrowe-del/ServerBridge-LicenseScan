@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.1 (not released yet)
+## 1.7.1 — 2027-01-01
 
 ### Changed
 - **Installs Microsoft Graph 2.4.0 or later, but stays on version 2.** Microsoft plans version 3 for
