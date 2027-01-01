@@ -13,8 +13,8 @@ AfterAll {
 }
 
 Describe 'ServerBridge.LicenseScan module' {
-    It 'has a valid manifest at version 1.7.0' {
-        (Test-ModuleManifest -Path $manifestPath).Version.ToString() | Should -Be '1.7.0'
+    It 'has a valid manifest at version 1.7.1' {
+        (Test-ModuleManifest -Path $manifestPath).Version.ToString() | Should -Be '1.7.1'
     }
 
     It 'exports exactly the two public commands' {
@@ -25,6 +25,13 @@ Describe 'ServerBridge.LicenseScan module' {
     It 'declares the Graph modules the scan uses, so Install-Module brings them along' {
         $names = @($manifest.RequiredModules | ForEach-Object { $_.ModuleName }) | Sort-Object
         ($names -join ',') | Should -Be 'Microsoft.Graph.Authentication,Microsoft.Graph.Identity.DirectoryManagement,Microsoft.Graph.Users'
+    }
+
+    It 'keeps every Graph module on 2.x, from the first version with -NoWelcome' {
+        foreach ($required in $manifest.RequiredModules) {
+            $required.ModuleVersion | Should -Be '2.4.0'
+            $required.MaximumVersion | Should -Be '2.999.999'
+        }
     }
 
     It 'supports Windows PowerShell 5.1 and PowerShell 7' {

@@ -48,8 +48,11 @@
     .\Invoke-LicenseScan.ps1 -InactiveDays 60 -OutputCsv C:\reports\waste.csv
 
 .NOTES
-    Requires the Microsoft Graph PowerShell SDK:
-        Install-Module Microsoft.Graph -Scope CurrentUser
+    Requires Microsoft Graph PowerShell 2.4.0 or later, version 2 only (version 3 is planned for
+    PowerShell 7 only). Install the three modules the scan uses with:
+        foreach ($m in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $m -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser
+        }
     Delegated scopes requested (all read-only):
         User.Read.All, Organization.Read.All, AuditLog.Read.All, Reports.Read.All
     You must be able to consent to these (Global Reader is sufficient).
@@ -450,7 +453,8 @@ function Test-GraphSdkPresent {
     [CmdletBinding()] param()
     if (Get-Module -ListAvailable -Name Microsoft.Graph.Authentication) { return $true }
     Write-Host 'Microsoft Graph PowerShell SDK not found.' -ForegroundColor Yellow
-    Write-Host 'Install it with:  Install-Module Microsoft.Graph -Scope CurrentUser' -ForegroundColor Yellow
+    Write-Host 'Install version 2 (2.4.0 or later) with:' -ForegroundColor Yellow
+    Write-Host "  foreach (`$m in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') { Install-Module `$m -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser }" -ForegroundColor Yellow
     return $false
 }
 

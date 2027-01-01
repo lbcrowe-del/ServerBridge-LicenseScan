@@ -249,8 +249,17 @@ tenant, press Ctrl+C and run it again with the right account.
 
 Yes. Download the signed `Invoke-LicenseScan.ps1` from the
 [latest release](https://github.com/lbcrowe-del/ServerBridge-LicenseScan/releases/latest), install
-the Graph SDK (`Install-Module Microsoft.Graph -Scope CurrentUser`) and run `./Invoke-LicenseScan.ps1`
-with the same options. Windows may ask whether to run software from this publisher. Choose
+version 2 of the three Graph modules it uses (2.4.0 or later), then run `./Invoke-LicenseScan.ps1`
+with the same options:
+
+```powershell
+foreach ($m in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+    Install-Module $m -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser
+}
+./Invoke-LicenseScan.ps1
+```
+
+Stay on version 2: Microsoft plans version 3 of Microsoft Graph PowerShell for PowerShell 7 only. Windows may ask whether to run software from this publisher. Choose
 **Run once** or **Always run**.
 
 `Invoke-OffboardingCheck.ps1` is on the same release page and runs the same way, but it needs

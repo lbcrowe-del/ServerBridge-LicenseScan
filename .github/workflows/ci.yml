@@ -11,7 +11,7 @@ jobs:
     name: Lint + test (PowerShell 7, Linux)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install analyzer, Pester and the Graph modules the module requires
         shell: pwsh
@@ -19,7 +19,10 @@ jobs:
           # -Force bypasses the untrusted-gallery prompt; no need to pre-trust the repo.
           Install-Module PSScriptAnalyzer -Scope CurrentUser -Force -SkipPublisherCheck
           Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
-          Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -Scope CurrentUser -Force
+          # Same range as the manifest. Install-Module takes a version range for one module at a time.
+          foreach ($name in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $name -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force
+          }
 
       - name: PSScriptAnalyzer
         shell: pwsh
@@ -49,14 +52,17 @@ jobs:
     name: Test (Windows PowerShell 5.1)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Pester 5 and the Graph modules
         shell: powershell
         run: |
           Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
           Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
-          Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement -Scope CurrentUser -Force -AllowClobber
+          # Same range as the manifest. Install-Module takes a version range for one module at a time.
+          foreach ($name in 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Identity.DirectoryManagement') {
+            Install-Module $name -MinimumVersion 2.4.0 -MaximumVersion 2.999.999 -Scope CurrentUser -Force -AllowClobber
+          }
 
       - name: Pester
         shell: powershell

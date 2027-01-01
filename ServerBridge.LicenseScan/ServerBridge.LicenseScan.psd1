@@ -1,6 +1,6 @@
 @{
     RootModule        = 'ServerBridge.LicenseScan.psm1'
-    ModuleVersion     = '1.7.0'
+    ModuleVersion     = '1.7.1'
     GUID              = '24b0a1fa-4b98-4900-99db-b0f3c9f960cf'
     Author            = 'Lee Crowe Software Solutions LLC'
     CompanyName       = 'Lee Crowe Software Solutions LLC'
@@ -11,10 +11,12 @@
     CompatiblePSEditions = @('Desktop', 'Core')
 
     # Installed automatically by Install-Module, so the scan works in one step.
+    # 2.4.0 is the first version with Connect-MgGraph -NoWelcome, which the scan uses. Stay on 2.x:
+    # Microsoft plans v3 for PowerShell 7 only, and this module supports Windows PowerShell 5.1.
     RequiredModules = @(
-        @{ ModuleName = 'Microsoft.Graph.Authentication';               ModuleVersion = '2.0.0' }
-        @{ ModuleName = 'Microsoft.Graph.Users';                        ModuleVersion = '2.0.0' }
-        @{ ModuleName = 'Microsoft.Graph.Identity.DirectoryManagement'; ModuleVersion = '2.0.0' }
+        @{ ModuleName = 'Microsoft.Graph.Authentication';               ModuleVersion = '2.4.0'; MaximumVersion = '2.999.999' }
+        @{ ModuleName = 'Microsoft.Graph.Users';                        ModuleVersion = '2.4.0'; MaximumVersion = '2.999.999' }
+        @{ ModuleName = 'Microsoft.Graph.Identity.DirectoryManagement'; ModuleVersion = '2.4.0'; MaximumVersion = '2.999.999' }
     )
 
     FunctionsToExport = @('Invoke-LicenseScan', 'Invoke-OffboardingCheck')
@@ -32,7 +34,7 @@
                              'Windows', 'Linux', 'MacOS')
             LicenseUri   = 'https://github.com/lbcrowe-del/ServerBridge-LicenseScan/blob/main/LICENSE'
             ProjectUri   = 'https://github.com/lbcrowe-del/ServerBridge-LicenseScan'
-            ReleaseNotes = 'Both commands now always end with a next step: a link to a page on checking the list, removing licenses safely and lowering the seat count. Nothing is sent unless you open it, and the link says nothing about your results. See CHANGELOG.md on GitHub for earlier changes.'
+            ReleaseNotes = 'Installs Microsoft Graph 2.4.0 or later but stays on version 2, because Microsoft plans version 3 for PowerShell 7 only and this module still supports Windows PowerShell 5.1. The standalone scripts now give the same version 2 install command. See CHANGELOG.md on GitHub for earlier changes.'
         }
     }
 }
