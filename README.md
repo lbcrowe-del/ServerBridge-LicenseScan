@@ -13,7 +13,7 @@ Invoke-OffboardingCheck   # accounts that look like leavers, and what they still
 No app registration. No agent. Nothing stored. Neither command ever changes anything in your tenant
 — they produce a list, and you decide what to do with it.
 
-> This is the free community module. The paid **[ServerBridge License Auditor](https://server-bridge.com/license-auditor.html)**
+> This is the free community module. The paid **[ServerBridge License Auditor](https://server-bridge.com/license-auditor.html?ct=la170_readme)**
 > adds a PDF report, costed recommended actions and scheduled re-audits.
 
 ## What it checks
@@ -271,6 +271,9 @@ copy, rather than being duplicated into both scripts.
 - **Read-only.** It never assigns, removes or changes licenses, users or settings.
 - **Nothing leaves your machine** except the calls to Microsoft Graph. No telemetry and no upload.
   The only output is the CSV.
+- **The closing link is just a link.** Each run ends with a link to a page on what to do next. Its
+  `ct=` tag says which command printed it, and nothing about your results. Nothing is sent unless
+  you open it.
 - **Readable.** The scan is one open-source PowerShell file. Read it before you run it.
 
 See [PRIVACY.md](PRIVACY.md) for the full data-handling statement.
@@ -293,7 +296,7 @@ For the standalone scripts:
 
 ## When you outgrow the free scan
 
-The free scan tells you *what's* wrong. The paid **[ServerBridge License Auditor](https://server-bridge.com/license-auditor.html)**
+The free scan tells you *what's* wrong. The paid **[ServerBridge License Auditor](https://server-bridge.com/license-auditor.html?ct=la170_readme)**
 adds:
 
 - a PDF report for management, with costed recommended actions

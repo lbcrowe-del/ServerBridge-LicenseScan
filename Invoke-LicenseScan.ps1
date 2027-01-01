@@ -117,9 +117,11 @@ $script:DefaultPrice = 20.00  # fallback for SKUs not in the table
 # expired. Filled in by Resolve-UnbilledSku after sign-in; priced at $0 so they are never counted as waste.
 $script:UnbilledParts = @{}
 
-# The one link to the paid tool, printed only when the scan finds more than the Starter price.
-# ct= is the campaign code PostHog records on server-bridge.com (issue #23). Change it here only.
-$script:PaidToolUrl = 'https://server-bridge.com/license-auditor.html?ct=la160_freescan'
+# Where both commands send people next: how to act on the list, a sample report, and when the paid
+# tool is (and isn't) worth it. Shown after every run, whatever was found. Nothing is sent unless they
+# open it, and ct= only says which command printed the link, never anything about the results.
+$script:NextStepUrl = 'https://server-bridge.com/scan-results.html?ct=la170_scan'
+$script:OffboardingNextStepUrl = 'https://server-bridge.com/scan-results.html?ct=la170_offboarding'
 
 # ---------------------------------------------------------------------------
 # Pure, testable helpers (no Graph calls - safe to dot-source)
@@ -468,6 +470,9 @@ function Get-PaidToolNote {
     The important half is the negative case. Below the Starter price the honest answer is "don't
     buy it", and saying so is worth more than a sale that gets refunded. A tool that tells you when
     it is not worth paying for is one you trust the next time it says something IS worth doing.
+
+    Since 1.7.0 every branch also ends with the same next-step page. 321 downloads had produced one
+    visit, because most runs showed no link at all. Below the price the link is offered as free help.
     #>
     [CmdletBinding()]
     param(
@@ -478,7 +483,7 @@ function Get-PaidToolNote {
     if ($AnnualRecoverable -le 0) {
         return @(
             @{ Text = 'Nothing recoverable today, so there is nothing here worth paying for.'; Color = 'DarkGray' }
-            @{ Text = 'Worth re-running after your next round of leavers.'; Color = 'DarkGray' }
+            @{ Text = ('Worth re-running after your next round of leavers. How to read a clean result: {0}' -f $script:NextStepUrl); Color = 'DarkGray' }
         )
     }
 
@@ -486,13 +491,15 @@ function Get-PaidToolNote {
         return @(
             @{ Text = ("At `${0:N0}/year recoverable, the paid Auditor (from `${1:N0}/year) would not pay for itself." -f $AnnualRecoverable, $StarterPrice); Color = 'DarkGray' }
             @{ Text = 'Use the CSV above and keep the money.'; Color = 'DarkGray' }
+            @{ Text = ('How to remove these safely and lower the bill (free): {0}' -f $script:NextStepUrl); Color = 'Cyan' }
         )
     }
 
-    # One line, and no figure: the estimate line above already said what they are paying. Never
+    # No figure: the estimate line above already said what they are paying. Never
     # "save", never a promise - the number is a list-price estimate, not their invoice.
     return @(
-        @{ Text = ("The paid License Auditor turns this into a costed PDF you can hand to whoever signs off the spend: {0}" -f $script:PaidToolUrl); Color = 'Cyan' }
+        @{ Text = 'Next: how to remove these safely, lower the bill, and see a sample of the paid PDF report'; Color = 'White' }
+        @{ Text = ('  {0}' -f $script:NextStepUrl); Color = 'Cyan' }
     )
 }
 

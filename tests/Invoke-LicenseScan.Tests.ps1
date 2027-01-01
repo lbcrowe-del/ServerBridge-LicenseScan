@@ -385,30 +385,33 @@ Describe 'What the scan says about the paid tool' {
 
         $lines | Should -Match 'would not pay for itself'
         $lines | Should -Match 'keep the money'
-        # No link when we are telling them not to buy.
-        $lines | Should -Not -Match 'server-bridge\.com'
+        # The link is offered as free help, never straight to the product page.
+        $lines | Should -Match ([regex]::Escape($script:NextStepUrl))
+        $lines | Should -Match '\(free\)'
+        $lines | Should -Not -Match 'license-auditor\.html'
     }
 
     It 'says nothing to sell when there is nothing recoverable' {
         $lines = (Get-PaidToolNote -AnnualRecoverable 0 | ForEach-Object { $_.Text }) -join ' '
 
         $lines | Should -Match 'nothing here worth paying for'
-        $lines | Should -Not -Match 'server-bridge\.com'
+        $lines | Should -Not -Match 'license-auditor\.html'
     }
 
-    It 'shows exactly one line, with the tracked link, when the saving clears the price' {
-        $lines = @(Get-PaidToolNote -AnnualRecoverable 4200)
-
-        $lines.Count | Should -Be 1
-        $lines[0].Text | Should -Not -Match "`n"
-        $lines[0].Text | Should -Match ([regex]::Escape('https://server-bridge.com/license-auditor.html?ct=la160_freescan'))
+    It 'shows the tracked next-step link exactly once, whatever the scan found' {
+        foreach ($amount in 0, 90, 148, 149, 4200) {
+            $text = (Get-PaidToolNote -AnnualRecoverable $amount | ForEach-Object { $_.Text }) -join ' '
+            ([regex]::Matches($text, [regex]::Escape($script:NextStepUrl))).Count | Should -Be 1
+        }
     }
 
-    It 'defines the link once' {
-        $script:PaidToolUrl | Should -Be 'https://server-bridge.com/license-auditor.html?ct=la160_freescan'
+    It 'defines each link once, with a code that says nothing about the results' {
+        $script:NextStepUrl | Should -Be 'https://server-bridge.com/scan-results.html?ct=la170_scan'
+        $script:OffboardingNextStepUrl | Should -Be 'https://server-bridge.com/scan-results.html?ct=la170_offboarding'
         # Two-argument Join-Path: Windows PowerShell 5.1 has no -AdditionalChildPath.
         $src = Get-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'Invoke-LicenseScan.ps1') -Raw
-        ([regex]::Matches($src, 'la160_freescan')).Count | Should -Be 1
+        ([regex]::Matches($src, 'la170_scan')).Count | Should -Be 1
+        ([regex]::Matches($src, 'la170_offboarding')).Count | Should -Be 1
     }
 
     It 'never promises savings, in any branch' {
@@ -425,8 +428,9 @@ Describe 'What the scan says about the paid tool' {
         $atPrice = (Get-PaidToolNote -AnnualRecoverable 149 | ForEach-Object { $_.Text }) -join ' '
         $justUnder = (Get-PaidToolNote -AnnualRecoverable 148 | ForEach-Object { $_.Text }) -join ' '
 
-        $atPrice | Should -Match 'server-bridge\.com'
-        $justUnder | Should -Not -Match 'server-bridge\.com'
+        $atPrice | Should -Match 'paid PDF report'
+        $justUnder | Should -Match 'would not pay for itself'
+        $justUnder | Should -Not -Match 'paid PDF report'
     }
 
     It 'never claims a paid feature that is not built' {

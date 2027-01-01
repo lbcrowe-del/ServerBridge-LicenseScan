@@ -268,14 +268,16 @@ Describe 'What the offboarding check says about the paid tool' {
 
         $lines | Should -Match 'cost more than it saves'
         $lines | Should -Match 'Work from the CSV'
-        $lines | Should -Not -Match 'server-bridge\.com'
+        $lines | Should -Match ([regex]::Escape($script:OffboardingNextStepUrl))
+        $lines | Should -Not -Match 'license-auditor\.html'
     }
 
     It 'says nothing to sell when nothing is outstanding' {
         $lines = (Get-OffboardingPaidNote -AnnualRecoverable 0 -LeaverCount 0 | ForEach-Object { $_.Text }) -join ' '
 
         $lines | Should -Match 'nothing here worth paying for'
-        $lines | Should -Not -Match 'server-bridge\.com'
+        $lines | Should -Match ([regex]::Escape($script:OffboardingNextStepUrl))
+        $lines | Should -Not -Match 'license-auditor\.html'
     }
 
     It 'leads with their own figures once the saving clears the Team price' {
@@ -283,15 +285,15 @@ Describe 'What the offboarding check says about the paid tool' {
 
         $lines | Should -Match '6 leaver'
         $lines | Should -Match '\$1,800/year'
-        $lines | Should -Match 'server-bridge\.com/license-auditor\.html'
+        $lines | Should -Match ([regex]::Escape($script:OffboardingNextStepUrl))
     }
 
     It 'treats the Team price itself as clearing the bar' {
         $at = (Get-OffboardingPaidNote -AnnualRecoverable 349 -LeaverCount 2 | ForEach-Object { $_.Text }) -join ' '
         $under = (Get-OffboardingPaidNote -AnnualRecoverable 348 -LeaverCount 2 | ForEach-Object { $_.Text }) -join ' '
 
-        $at | Should -Match 'server-bridge\.com'
-        $under | Should -Not -Match 'server-bridge\.com'
+        $at | Should -Match "Team plan"
+        $under | Should -Match 'cost more than it saves'
     }
 }
 

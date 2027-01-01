@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.2 (not released yet)
+## 1.7.1 (not released yet)
 
 ### Changed
 - **Installs Microsoft Graph 2.4.0 or later, but stays on version 2.** Microsoft plans version 3 for
@@ -9,6 +9,14 @@
 - **The standalone scripts give the same version 2 install command.** `Invoke-LicenseScan.ps1` and
   `Invoke-OffboardingCheck.ps1` used to suggest `Install-Module Microsoft.Graph` with no version
   limit, which would install version 3 once it ships.
+
+## 1.7.0 — 2026-12-31
+
+### Changed
+- **Both commands now always end with a next step:** a link to a page on checking the list, removing
+  licenses safely and lowering the seat count. Before this, most runs ended with no link at all. When
+  the paid Auditor wouldn't pay for itself, the scan still says so. The link's `ct=` tag says which
+  command printed it and nothing about your results, and nothing is sent unless you open it.
 
 ## 1.6.1 — 2026-10-23
 
